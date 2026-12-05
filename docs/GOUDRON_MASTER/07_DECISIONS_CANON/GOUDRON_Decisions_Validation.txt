@@ -349,3 +349,9 @@ Points nouveaux par rapport aux entrées précédentes :
 - v64 = carrière et relégation : la direction décide du maintien ou du licenciement ; démission et recherche d'un nouveau poste possibles sans fin de carrière.
 - Avant publication de la v63 : dernière vérification de la compatibilité des sauvegardes, de la version du cache hors ligne et de l'absence de régression.
 - En attendant : branche candidate conservée, pas de fusion dans main, pas de publication. L'autorisation de mise en ligne sera donnée séparément.
+
+=== 05/12/2026 ===
+[FAIT v63] Mise à jour demandée par l'utilisateur. Version 63 « identité permanente des clubs » fusionnée dans main (commit 33eb6c9) et déployée sur GitHub Pages (statut « success », 05/12 à 23:39 UTC). Cache hors ligne goudron-v63 ; « Version 63 » affiché dans le jeu.
+- Vérification avant publication : sauvegarde v62 chargée sans erreur (actualités avec code brut 2 → 0) ; 10 saisons Pro et 2 × 10 saisons District sans aucun identifiant recréé ; reprise de partie identique ; Ligue 2 à 16 clubs sur 11 transitions ; montée puis relégation d'un club de District avec le joueur : identité conservée ; 12 saisons Pro et une saison jouée dans l'interface sans erreur.
+- Script de test auto4g.js corrigé (promesse familiale sur un joueur déjà parti) : erreur du script, pas du jeu.
+- Prochain lot prévu : v64, carrière et relégation des entraîneurs.
