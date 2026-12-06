@@ -1,0 +1,93 @@
+GOUDRON — DÉCISIONS CANON ET VALIDATIONS
+Mis à jour le 13/10/2026, après la version 47 (commit ad5de9d).
+Statuts :
+  [FAIT vXX]   présent dans le jeu, version indiquée
+  [PARTIEL vXX] une partie existe, le reste est à faire
+  [À FAIRE]    décidé, pas encore codé
+  [EN ATTENTE] la décision elle-même n'est pas encore validée
+  [PROVISOIRE vXX] codé pour avancer, mais le format attend ta validation
+
+=== PRINCIPES ===
+- Jeu de management ivoirien original. Pas de copie de FIFA, EA FC ou Football Manager. Aucune marque, aucun logo, aucun sponsor réel, aucune personne réelle.
+- Public : 16-50 ans. Ton sérieux et respectueux, pas enfantin.
+- Mobile d'abord, en français. Palette : #0A2418, #F8F1E1, #F15A1A.
+- Pas de noms d'équipes ethniques.
+- Phase actuelle : AUDITER → CONSOLIDER → CORRIGER → APPROFONDIR LE GAMEPLAY. Ne pas empiler de nouvelles fonctionnalités.
+- Priorités : 1) les acteurs (modèle joueur) ; 2) le moteur de match ; 3) la Carrière District.
+- Aucune modification du jeu sans accord explicite. Ne jamais annoncer une publication sans avoir vérifié le commit et le déploiement. Ne pas inventer d'avancement.
+- [EN ATTENTE] Périmètre exact du MVP. Proposition actuelle : Carrière District de la reprise du club (1er mai 2026) jusqu'à la fin de la Noushi League, avec les suites de carrière ; la Ligue des Pros continue de fonctionner sans nouveau développement.
+
+=== INTERFACE ===
+- [FAIT v44] Bandeau permanent « Prochaine étape » supprimé. La progression se fait depuis l'Accueil.
+- [PARTIEL v44] Tout ce qui ressemble à un bouton est cliquable : noms de joueurs, clubs, entraîneurs et compétitions ouvrent leur fiche ; tuiles reliées à leur écran ou à une explication. Reste à vérifier liste par liste (voir JOUEURS : clic vers la fiche).
+- [FAIT v47] Le bilan de l'équipe est dans Équipe › Analyse.
+- [FAIT v41] Style sobre, calendrier daté jour par jour, présentation du club.
+- [FAIT v42] Maillots numérotés à la place des silhouettes, carte d'accréditation de l'entraîneur.
+- [FAIT v43] Entraîneurs : profils, compétences, contrats, adjoint, écran Entraîneurs.
+
+=== CARRIÈRE DISTRICT ===
+- Le club existe avant l'arrivée du manager, avec un effectif et un parcours régional. [FAIT v45 : histoire du club, effectif existant, parcours dans le tournoi régional]
+- Rôle du joueur : renforcer l'équipe avec les meilleurs talents de sa région. Le joueur explore librement le club.
+- [EN ATTENTE] Format exact du tournoi régional de qualification.
+    [PROVISOIRE v45] Ce qui est codé : 32 clubs, tirage en 4 chapeaux, 8 groupes de 4, les 2 premiers de chaque groupe (16 clubs) qualifiés pour la Noushi League, puis élimination directe pour le titre régional. Joué en mars-avril 2026, avant l'arrivée du manager, une seule fois (pas rejoué les saisons suivantes).
+    À valider : nombre de groupes, qualifiés par groupe, tournoi avant ou pendant la carrière, rejoué chaque saison ou non.
+- [FAIT v41] Mai à fin juin : recruter un groupe de 23. Date limite 30 juin. Après la date limite, seuls restent disponibles les joueurs libres et d'anciens internationaux en fin de carrière, encore expérimentés mais à l'endurance faible. L'endurance compte.
+- [FAIT] Noushi League du 25 juillet au 26 août.
+- [EN ATTENTE] Architecture de la Noushi League (voir la question en fin de fichier).
+- [EN ATTENTE] Options de carrière après un échec en Noushi League. Pistes évoquées : rejouer le championnat de district, prendre l'équipe B d'un club de Ligue des Pros, prendre un club de Ligue 2. À valider : lesquelles, à quelles conditions, choix libre ou proposé.
+- [FAIT v46] Matchs de Noushi League jouables en direct avec le groupe U18.
+
+=== LIGUE DES PROS ===
+- Miser sur les U18 et les pépites du championnat.
+- [FAIT] Résultats par groupe, au jour le jour, du 01/05/2026 au 01/06/2038.
+
+=== MATCH ===
+- Pas besoin de contrôler directement les 11 joueurs. Le manager intervient pendant le match.
+- [FAIT v46] Match en direct, durée choisie : 3, 4 ou 5 minutes. Pas d'accélération ; bouton « Simuler la fin ».
+- [FAIT v46] Barre du coach sous le terrain : Collectif, Individuel, Recadrer / encourager, Changer.
+- [FAIT v46] 5 changements.
+- [FAIT v46] Consigne individuelle : chaque joueur a deux options propres à son poste (gardien : relancer court / dégager long ; défenseur : rester en couverture / sortir sur le porteur ; milieu : se projeter / rester en soutien ; attaquant : provoquer / jouer simple). Toucher la même option une seconde fois ramène au jeu normal.
+- [FAIT v46] Recadrage et encouragement selon le caractère (professionnel, normal, sensible, fier, tête brûlée). Certains joueurs peuvent désobéir et ne plus défendre.
+- [FAIT v46] Causerie de mi-temps facultative, utile quand c'est crucial pour gagner ou passer un message.
+- [FAIT v46] Concentration du groupe et lectures de l'adjoint (couloirs, pressing, bloc trop bas, fatigue, doute, adversaire qui se découvre ou recule). Ne pas réagir coûte ; bien réagir donne un avantage. Mesuré sur 1 500 matchs simulés : 1,28 pt/match sans réaction, 1,44 en résultat immédiat, 1,52 en lisant le match.
+- [À FAIRE] Changement de formation et de structure en direct (la mentalité et les consignes changent déjà en direct ; la formation non).
+- [À FAIRE] Effet des tactiques dépendant des capacités réelles des joueurs (exemple : un pressing haut demande vitesse et physique ; sans eux, il doit coûter plus qu'il ne rapporte).
+- [PARTIEL v46] Distinction relance / dégagement du gardien : existe comme consigne individuelle ; à distinguer aussi dans les actions et le récit du match.
+- [À FAIRE] Ajouts au moteur : piège du hors-jeu, agressivité, type de tacle, sorties du gardien, plongeon du gardien, centres, passes en profondeur, jeu court / jeu direct détaillé, longs ballons, dribbles, tirs / tirs puissants, poussette et duels physiques.
+- 3D souhaitée, capacité à confirmer (formats et budgets transmis pour l'IA de rendu).
+
+=== JOUEURS ===
+- [À FAIRE] Identité permanente : un joueur garde le même identifiant, nom, visage, origine et caractère toute sa carrière, quel que soit son club ou sa catégorie (U18 → pro → étranger).
+- [À FAIRE] Historique saison par saison (matchs, buts, passes, note, club, catégorie). Aujourd'hui les statistiques repartent à zéro chaque saison.
+- [PARTIEL v44] Clic vers la fiche depuis toutes les listes. Les noms sont reliés automatiquement ; il reste des listes et des écrans à vérifier un par un (adversaires générés, récits de match, terrain du direct).
+- [À FAIRE] U18 + U20, visage permanent, nationalité (aujourd'hui jamais remplie), moral, taille, morphologie, coiffure.
+- [FAIT] Fiche cliquable, blessure, condition, contrat, valeur, potentiel, parcours (partiel).
+- [FAIT v46] Caractère utilisé en match (dérivé de la discipline et de la personnalité).
+
+=== VISAGES ===
+- Visages fictifs U18/U20 uniquement. Yeux, nez et structure osseuse distincts : la coiffure, la barbe ou la peau ne doivent jamais suffire à différencier deux joueurs.
+- [À FAIRE] Cohérence entre le visage et l'âge : un visage U18 pour un joueur de 16 ans, il vieillit avec lui ; pas de visage adulte sur un joueur jeune.
+- [FAIT] 49 visages validés ; G047 en réserve ; G022 et G072 rejetés ; G029 et G059 ne reviennent pas ; G087 et G088 gardés.
+- Corrections HD : G004 sans bouc et mâchoire légèrement rajeunie ; G091 sans bouc.
+- [EN ATTENTE] Validation des nouveaux visages N01–N07.
+- Aucun portrait HD (512×512) avant validation des nouveaux visages.
+
+=== NOMS ===
+- Sources : globalsurnames.com (199 noms) et noms_par_region.pdf.
+- [FAIT] Fusion : 276 noms, 261 utilisés. Exclus : prénoms féminins, Houphouët, variantes d'orthographe regroupées.
+- Décisions : Yoboué = des deux régions mais surtout l'Est ; Dagnogo = Nord ; Tia = Ouest.
+- Un nom n'appartient pas strictement à une région : il a une probabilité de provenance.
+- [FAIT v44] Les noms servent à tous les joueurs générés.
+
+=== QUESTION OUVERTE : ARCHITECTURE DE LA NOUSHI LEAGUE ===
+L'ancienne formule « Adversaires en Noushi League : U18 » est ambiguë. Elle est retirée du canon.
+Ce que fait le code aujourd'hui (v47) :
+  - 32 équipes : les équipes U18 des 16 clubs de Ligue des Pros + 16 clubs de district.
+  - Le club de district du joueur joue avec un groupe de jeunes de 15 à 18 ans (son effectif existant, plus ses recrues).
+  - Les autres clubs de district ont seulement un niveau global, sans effectif détaillé.
+  - Les 2 meilleurs clubs de district montent en Ligue 2.
+Options à trancher :
+  A. Tout le monde en U18 : les clubs de district alignent aussi une équipe U18 (formule actuelle).
+  B. Clubs de district en seniors, contre les U18 des clubs pros.
+  C. Clubs de district avec une sélection U20 (ou U18 + quelques joueurs plus âgés), contre les U18 des clubs pros.
+Cette question décide de l'âge des joueurs recrutés en mai-juin, du niveau des matchs et de ce que devient le groupe en cas de montée en Ligue 2.
